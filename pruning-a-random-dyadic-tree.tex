@@ -1,0 +1,927 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{array}
+\usepackage[hidelinks,pdflinkmargin=0pt]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[Branching along a convex graph]{Branching along a convex graph and the loss from pruning a random dyadic tree}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+In each dyadic square choose independently one of the two pairs
+of opposite children, with equal probabilities. At prescribed
+generations retain just one member of the chosen pair, allowing
+the choice to depend on the entire finite tree. We compare the
+expected loss of horizontal span along a fixed convex or concave
+graph with the sum of the opposite-child products on the
+deterministic grid. We measure horizontal loss in units of the
+side length of a terminal square. For a tree of height \(H\), the sum of the
+products at marked generations, weighted by \(1/(2H-m)\) at
+generation \(m\), is at most the expected optimal loss. When
+successive marks are at most \(G\) generations apart, a comparison
+at three dyadic scales controls the intervening products. The
+factor \(G4^G\) in this deterministic comparison has the correct
+order. The proof uses the last common ancestor of two terminal
+squares and the parity of an integer approximation to the slope
+of the inverse graph.
+\end{abstract}
+\maketitle
+\enlargethispage{2pt}
+
+\section{Introduction}\label{sec:intro}
+
+Divide a square into four equal squares, choose a diagonal at
+random and retain the two squares on it. Repeat the construction
+independently in each retained square. A graph crossing a parent
+square can meet both retained children in sets of positive
+horizontal length. What loss of horizontal length must one
+incur if, at certain generations, only one of the two children
+may be kept?
+
+\phantomsection\label{def:model}The underlying random construction is the uniform grid model
+with \(L=2\) which is both horizontally and vertically degenerate
+in the terminology of Chang, Shmerkin and Suomala
+\cite[Section 1.2]{CSS}. They proved that the expected Favard
+length of the \phantomsection\label{def:generation}generation \(h\) approximation in the degenerate
+regular models is comparable to \((\log h)/h\)
+\cite[Theorem 1.1]{CSS}. Their Lemma 5.5 expresses an integrated
+variance in terms of products of intersection lengths.
+D\k{a}browski \cite[Section 2.5]{Dab} discusses these models
+in the context of the Favard length problem.
+
+For nonlinear projections, \L aba, McDonald and Taylor
+\cite[Theorem 2.6]{LMT} compare the expected generalized Favard
+length of a uniform random grid construction at generation \(h\)
+with its expected ordinary Favard length at generation
+\(\lfloor h/2\rfloor\), under their hypotheses on the family
+of projections. Here we fix one graph. The quantity to be
+estimated is the loss from a further choice of children at
+prescribed generations.
+
+\begin{definition}\label{num:grid}
+\phantomsection\label{def:grid}
+Let \(H\ge1\) be an integer. Write \(\mathcal D_l\) for the
+dyadic squares of side \(2^{-l}\) in the unit square,
+\(0\le l\le H\). Use half-open coordinate intervals, including
+the outer right and upper edges of the unit square in the last
+intervals. \phantomsection\label{def:children}Write \(s_Q\) for the side of \(Q\).
+The children \(Q_{ij}\), \(i,j\in\{0,1\}\), are indexed first
+from left to right and then from bottom to top.
+\end{definition}
+
+\begin{definition}\label{num:weights}
+\phantomsection\label{def:weights}
+A system of weights assigns to each square \(Q\) a number
+\(a_Q\in[0,1]\) such that, at every nonterminal square,
+\[
+ \sum_{i,j=0}^1 a_{Q_{ij}}=2a_Q.
+\]
+Write \(a_{ij}=a_{Q_{ij}}\) when the parent is understood.
+\phantomsection\label{def:products}Put
+\begin{equation}\label{eq:products}
+ \begin{split}
+ b_Q&=\tfrac12(a_{00}a_{11}+a_{01}a_{10}),\\
+ V_l&=2^{-l}\sum_{Q\in\mathcal D_l} b_Q
+             \qquad(0\le l<H).
+ \end{split}
+\end{equation}
+All squares of the deterministic grid occur in this sum.
+\end{definition}
+
+\begin{definition}\label{num:graph}
+\phantomsection\label{def:graph}
+Let \(\Gamma\) be the graph of a continuously differentiable
+convex or concave function \(g\) on a closed interval in
+\([0,1]\), with values in \([0,1]\) and \(0\le g'\le1\).
+\phantomsection\label{def:projection}Its weights are
+\[
+ a_Q=\frac{|\operatorname{proj}_x(\Gamma\cap Q)|}{s_Q},
+\]
+where the bars denote length. Isolated intersections have
+weight zero. \phantomsection\label{def:root}Write \(a\) for the weight of the unit square.
+\end{definition}
+
+For graph weights, we measure horizontal loss in units of the
+side length of a terminal square.
+
+The weights of a graph satisfy Definition~\ref{num:weights},
+since the four horizontal spans add in common units. In every
+system of weights,
+\begin{equation}\label{eq:basic}
+ 2b_Q\le a_Q,\qquad 0\le V_l\le\tfrac12 .
+\end{equation}
+Indeed \(2uv\le u+v\) for \(u,v\in[0,1]\), and
+\(2^{-l}\sum_{Q\in\mathcal D_l}a_Q\) equals the root weight.
+
+\begin{definition}\label{num:tree}
+At each nonterminal square independently choose
+\(\{Q_{00},Q_{11}\}\) or \(\{Q_{01},Q_{10}\}\), each with
+probability \(1/2\). Starting from the unit square and retaining
+both chosen children at every step gives the natural tree.
+A natural square is a square in this tree.
+
+\phantomsection\label{def:tree}Fix a set \(M\subseteq\{0,\ldots,H-1\}\) of marked parent
+depths before making the random choices. A pruning retains the
+root, both natural children of every retained unmarked parent,
+and exactly one natural child of every retained marked parent.
+The pruning may use the entire realization.
+\end{definition}
+
+\begin{definition}\label{num:loss}
+\phantomsection\label{def:loss}
+Let \(X\) be the sum of \(a_Q\) over all natural terminal
+squares. Let \(X_*\) be the largest such sum over the terminal
+squares of a pruning. Put \(Z=X-X_*\). \phantomsection\label{def:expectation}Write \(\mathbb E\) for expectation with respect to
+the independent choices of opposite pairs.
+\end{definition}
+
+Our first estimate holds for every system of weights.
+
+\begin{theorem}\label{thm:tree}
+For every fixed set of marks,
+\begin{equation}\label{eq:tree}
+ \sum_{m\in M}\frac{V_m}{2H-m}\le\mathbb E Z.
+\end{equation}
+\phantomsection\label{def:first}If \(M\ne\varnothing\) and \(t=\min M\), then
+\begin{equation}\label{eq:localized}
+ \sum_{m\in M}\frac{V_m}{2H-m-t}\le\mathbb E Z.
+\end{equation}
+In particular,
+\[
+ \sum_{m\in M}V_m\le 2H\,\mathbb E Z .
+\]
+\end{theorem}
+
+For a graph one can also control generations lying between
+the marks.
+
+\begin{definition}\label{num:block}
+\phantomsection\label{def:block}
+Let \(W,G\) be positive integers with \(G\le W\), and put
+\(H=4W\). The marks satisfy the block condition if
+\[
+ M\subseteq\{0,\ldots,3W-1\}
+\]
+and for every integer \(W\le l<2W\) there are consecutive
+marks \(m,m'\) with
+\[
+ m\le l\le m',\qquad m'-m\le G .
+\]
+\end{definition}
+
+\begin{theorem}\label{thm:graph}
+For the weights of Definition~\ref{num:graph} and marks
+satisfying the block condition, there is an \phantomsection\label{def:constant}absolute constant
+\(C\) such that
+\begin{equation}\label{eq:deterministic}
+ \begin{split}
+ \sum_{l=W}^{2W-1}V_l
+ &\le CG4^G\sum_{m\in M}V_m\\
+ &\quad+CG2^{(3G-W)/2}.
+ \end{split}
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:main}
+ \begin{split}
+ \sum_{l=W}^{2W-1}V_l
+ &\le CWG4^G\,\mathbb E Z\\
+ &\quad+CG2^{(3G-W)/2}.
+ \end{split}
+\end{equation}
+\end{theorem}
+
+A monotone circular arc which is a graph with slope in
+\([0,1]\) is convex or concave. The following consequence
+therefore needs no bound on the second derivative of its
+inverse.
+
+\begin{corollary}\label{cor:circle}
+\phantomsection\label{def:range}Fix \(K>0\). For sufficiently large \(n\), suppose
+\[
+ 120\log_2 n\le W,\qquad 4W\le n,
+ \qquad G\le K\log_2\log_2 n.
+\]
+For a circular arc as above and fixed marks satisfying the
+block condition,
+\[
+ \sum_{l=W}^{2W-1}V_l
+ \le CWG4^G\,\mathbb E Z+Cn^{-14}.
+\]
+The constant \(C\) is absolute. The threshold for \(n\)
+may depend on \(K\).
+\end{corollary}
+
+\begin{proof}
+The error in \eqref{eq:main} is at most
+\[
+ CG2^{3G/2}n^{-60}.
+\]
+For the indicated range of \(G\) this is at most \(Cn^{-14}\)
+for sufficiently large \(n\).
+\end{proof}
+
+Theorem~\ref{thm:tree} counts pairs of terminal squares
+according to the depth at which they separate. Conditioning
+on the survival of a pair leaves a common ancestral path
+and two paths after separation. Two ancestral lines also occur
+in the factorial-moment representation for critical
+Galton--Watson processes of Ren, Song and Sun
+\cite[Theorem 1.2]{RSS}. Here the weights are deterministic
+and the two paths are specified terminal paths.
+
+The geometric argument in Section~\ref{sec:geometry} uses the
+parity of a rounded inverse slope. For an odd slope, a
+crossing invisible at the coarser mark can be detected at the
+finer mark. For an even slope, the distance to a grid edge is
+controlled linearly by the two coarse products.
+Section~\ref{sec:examples} gives examples showing the orders
+of the two comparisons separately.
+
+\section{Pairs of terminal squares}\label{sec:pairs}
+
+A natural subtree rooted at a square of weight \(u\) has
+expected terminal mass \(u\). This follows by induction on
+the remaining height, since the mean of the sum of the two
+selected weights is half the sum of all four.
+
+\begin{definition}\label{num:pairs}
+\phantomsection\label{def:pairs}
+For a natural nonterminal square \(Q\), write \(U_Q\) and
+\(R_Q\) for the natural terminal masses descending from its
+left and right selected children. \phantomsection\label{def:pairmass}Let
+\[
+ A_m=\sum_{\substack{Q\text{ natural}\\Q\in\mathcal D_m}}
+                  U_QR_Q.
+\]
+\phantomsection\label{def:leaf}For natural terminal squares \(i,j\), write \(x_i=a_i\) and \(x_j=a_j\).
+\end{definition}
+
+\begin{lemma}\label{lem:pair}
+For \(0\le m<H\),
+\begin{equation}\label{eq:moments}
+ \mathbb E A_m=V_m,\qquad
+ \mathbb E[XA_m]\le(2H-m)V_m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A prescribed level \(m\) square is natural with probability
+\(2^{-m}\). Conditional on this event and the pair selected
+there, the two descendant trees are independent. Their mean
+terminal masses are their initial weights. Averaging the
+product over the two choices gives \(b_Q\). Summing proves
+the first assertion.
+
+Expand \(A_m\) over unordered pairs of distinct natural
+terminal squares whose last common ancestor is at depth \(m\).
+A pair \(i,j\) contributes \(x_ix_j\).
+Fix two deterministic terminal squares with this ancestor
+depth. If they cannot both survive, their contribution to
+either expectation is zero.
+
+Otherwise condition on their joint survival. This fixes the
+choices on the union of their two ancestral paths. The
+choices elsewhere are still independent and fair. Each of
+the \(m\) common ancestors strictly preceding the split has
+one remaining sibling subtree. After the split there are
+\(H-m-1\) such subtrees on each path. At the split both
+children lie on the specified paths.
+
+Each remaining subtree has conditional expected mass at
+most one. The terminal squares themselves have weight at
+most one each. Hence
+\[
+ \begin{split}
+ \mathbb E[X\mid i,j\text{ survive}]
+ &\le 2+m+2(H-m-1)\\
+ &=2H-m.
+ \end{split}
+\]
+Multiply by \(x_ix_j\) and the joint survival probability
+and sum over the pairs in the expansion of \(A_m\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tree}]
+Fix a natural tree and an optimizing pruning.
+Every unordered pair counted in \(\sum_{m\in M}A_m\)
+loses at least one member. Indeed its last common ancestor
+is marked. If this ancestor was already removed, both members
+are lost. Each pair is counted only once.
+
+The sum of the products of the weights of all unordered
+pairs with at least one member lost is
+\[
+ \frac12\left(X^2-X_*^2-
+                  \sum_{i\text{ lost}}x_i^2\right).
+\]
+It follows that
+\begin{equation}\label{eq:pathwise}
+ \sum_{m\in M}A_m
+ \le\tfrac12(X^2-X_*^2)\le XZ.
+\end{equation}
+
+\phantomsection\label{def:ratio}The quotient \(A_m/X\) is zero when \(X=0\). By Cauchy--Schwarz and
+Lemma~\ref{lem:pair},
+\[
+ \begin{split}
+ V_m^2
+ &\le\mathbb E[A_m/X]\,\mathbb E[XA_m]\\
+ &\le(2H-m)V_m\,\mathbb E[A_m/X].
+ \end{split}
+\]
+Cancel \(V_m\) when positive. When \(V_m=0\) the resulting
+inequality is immediate. Sum over \(M\) and use
+\eqref{eq:pathwise} to prove \eqref{eq:tree}.
+
+For \eqref{eq:localized}, condition on the natural squares
+at depth \(t=\min M\). There has been no pruning before
+depth \(t\). The optimum is the sum of the separate optima
+in these squares. Apply \eqref{eq:tree} in each natural
+square at depth \(t\), with height \(H-t\) and relative
+mark \(m-t\). The denominator becomes
+\[
+ 2(H-t)-(m-t)=2H-m-t .
+\]
+A level \(t\) square is present with probability \(2^{-t}\).
+In its relative product sum the factor at depth \(m-t\)
+is \(2^{-(m-t)}\). Multiplying the two factors and summing
+over all level \(t\) squares gives \(V_m\). Taking expectations
+proves \eqref{eq:localized}.
+\end{proof}
+
+\begin{remark}
+The proof works with the loss of any admissible pruning
+in place of \(Z\), since its loss is at least \(Z\) in each
+realization. No measurability restriction on the optimizer
+beyond knowing the finite realization was used.
+\end{remark}
+
+\section{Comparison at three scales}\label{sec:geometry}
+
+\begin{definition}\label{num:median}
+\phantomsection\label{def:median}
+A row median at depth \(l\) has ordinate
+\(2^{-l}(j+1/2)\) for an integer \(0\le j<2^l\).
+A crossing of this median is a point on the graph at the
+median ordinate whose horizontal coordinate lies in the interior
+of an interval on which \(g\) is strictly increasing.
+At a crossing, let \(u\) be the fractional part of the
+horizontal coordinate in units of \(2^{-l}\). Write
+\[
+ \rho=\min(u,1-u),\qquad B=b_Q,
+\]
+where \(Q\) is the square of the crossing. At a vertical
+grid edge put \(B=0\).
+\end{definition}
+
+A nondecreasing graph cannot have positive spans in both
+the upper left and lower right children. Moreover, in each
+row at most one square has a positive opposite product.
+Indeed positive spans on both sides of the row median
+require a transition from the lower half to the upper half
+in that square. Monotonicity permits only one such transition.
+The boundary convention also covers a horizontal interval
+lying on the median.
+
+\begin{lemma}\label{lem:median}
+At a median crossing as in Definition~\ref{num:median},
+\[
+ B\le\rho.
+\]
+Suppose the crossing is at horizontal distance at least one
+cell width from both ends of the graph. Then
+\begin{equation}\label{eq:quadratic}
+ B\ge2\rho^2.
+\end{equation}
+If, in addition, the inverse derivative is at least \(3/2\)
+throughout the part of the graph in the row, then
+\begin{equation}\label{eq:linear}
+ B\ge\rho/2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use coordinates in which the square has side one.
+First suppose \(u\le1/2\). The lower left span in child
+units is at most \(2u\). The upper right span is at most
+one, so \(B\le u\).
+
+For the lower estimates, the bound \(g'\le1\) ensures
+that the graph covers the horizontal interval from \(0\)
+to \(u\) in the lower left child. Following the graph to
+the right of the crossing, it takes at least half a unit
+of horizontal displacement to reach the top of the row.
+The graph therefore covers at least the interval from
+\(1/2\) to \(1/2+u\) in the upper right child.
+Both normalized spans are at least \(2u\).
+
+If the inverse derivative is at least \(3/2\), the
+horizontal displacement required to reach the top is at
+least \(3/4\). The upper right span in child units is then
+at least \(1/2\). These estimates prove
+\eqref{eq:quadratic} and \eqref{eq:linear}.
+Reflection in the center of the square treats \(u\ge1/2\).
+At \(u=0\) the opposite product vanishes.
+\end{proof}
+
+\begin{definition}\label{num:scales}
+\phantomsection\label{def:scales}
+For \(m<l<m'\) \phantomsection\label{def:gaps}write \(r=l-m\) and \(d=m'-m\).
+\phantomsection\label{def:inverse}On an interval where \(g'>0\), let \(F\) be the inverse
+of \(g\). In units of a level \(m\) square the inverse is
+\[
+ f(y)=2^m F(2^{-m}y).
+\]
+\phantomsection\label{def:interval}For consecutive coarse row medians \(y_0,y_0+1\) put
+\[
+ J=[y_0-1/2,y_0+3/2],\qquad
+ \omega=\sup_J f'-\inf_J f'
+\]
+whenever \(J\) lies in the rescaled inverse domain.
+\end{definition}
+
+\begin{lemma}\label{lem:local}
+\phantomsection\label{def:target}Let \(y\in[y_0,y_0+1)\) be a level \(l\) median in the
+coordinates of Definition~\ref{num:scales}. Suppose that
+\(J\) is in the inverse domain, \(f'\ge1\) there, and the
+two coarse crossings and \phantomsection\label{def:fine}the crossing at
+\[
+ z=y_0+2^{-d-1}
+\]
+are at horizontal distance at least one of their respective
+cell widths from both graph endpoints. \phantomsection\label{def:contributions}Write \(B_0,B_1,B_z\)
+for the contributions at \(y_0,y_0+1,z\) at depths
+\(m,m,m'\), respectively. Then
+\begin{equation}\label{eq:local}
+ B\le C4^d(B_0+B_1+\omega)+CB_z ,
+\end{equation}
+where \(B\) is the level \(l\) contribution at \(y\).
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:rounded}Choose nearest integers \(I_0,I_1\) to \(f(y_0)\) and
+\(f(y_0+1)\). \phantomsection\label{def:linefit}Put
+\[
+ \begin{split}
+ k&=I_1-I_0,\qquad P(v)=I_0+k(v-y_0),\\
+ e&=|f(y_0)-I_0|+|f(y_0+1)-I_1|.
+ \end{split}
+\]
+The slope of the chord of \(f\) on \([y_0,y_0+1]\)
+lies between the minimum and maximum of \(f'\) there.
+Integrating the difference of the slopes, and allowing for
+rounding at the endpoints, gives
+\begin{equation}\label{eq:round}
+ |f(v)-P(v)|\le e+\omega
+ \quad(y_0\le v\le y_0+1).
+\end{equation}
+By \eqref{eq:quadratic},
+\begin{equation}\label{eq:e}
+ e^2\le B_0+B_1.
+\end{equation}
+If \(e\ge1/4\) or \(\omega\ge1/4\), the bound
+\(B\le1/2\) proves \eqref{eq:local}. Assume henceforth
+that both quantities are less than \(1/4\).
+
+Suppose first that \(k\) is odd. The number \(2^d y_0\)
+is integral, so \(z\) is a level \(m'\) median. Moreover
+\[
+ 2^dP(z)=2^d I_0+k/2
+\]
+is a half-integer. \phantomsection\label{def:distance}With
+\(\rho_z=\operatorname{dist}(2^df(z),\mathbb Z)\),
+\eqref{eq:round} gives
+\[
+ \tfrac12\le\rho_z+2^d(e+\omega).
+\]
+Squaring and applying \eqref{eq:quadratic} at \(z\) gives
+\[
+ \tfrac14\le B_z+4\cdot4^d(e^2+\omega^2).
+\]
+Use \eqref{eq:e}, \(\omega^2\le\omega\) and \(B\le1/2\).
+This proves \eqref{eq:local}, with an absolute coefficient
+on \(B_z\).
+
+Suppose next that \(k\) is even. As \(f'\ge1\),
+\[
+ k\ge f(y_0+1)-f(y_0)-e\ge1-e.
+\]
+Thus \(k\ge2\). Somewhere in the unit interval \(f'\)
+equals the chord slope, which is at least \(k-e\).
+Consequently on \(J\),
+\[
+ f'\ge k-e-\omega>3/2.
+\]
+The two coarse rows are contained in \(J\), so
+\eqref{eq:linear} gives
+\[
+ e\le2(B_0+B_1).
+\]
+Since \(2^r(y-y_0)\) is a half-integer and \(k\) is
+even, \(2^rP(y)\) is integral. It follows that
+\[
+ \begin{split}
+ B&\le\operatorname{dist}(2^rf(y),\mathbb Z)\\
+  &\le2^r(e+\omega)\\
+  &\le2^{r+1}(B_0+B_1)+2^r\omega .
+ \end{split}
+\]
+This proves the other case of \eqref{eq:local}.
+\end{proof}
+
+\begin{proposition}\label{prop:transfer}
+For the graph of Definition~\ref{num:graph} and integers
+\(0\le m<l<m'<H\), with \(d=m'-m\),
+\begin{equation}\label{eq:transfer}
+ V_l\le C4^d(V_m+V_{m'})+C2^{d-m/2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{def:cutoff}Fix \(T\ge1\). Since \(g'\) is monotone, the part of the
+domain where \(g'\ge1/T\) is an interval, possibly empty
+or a point. The complementary part has vertical range at
+most \(1/T\), by the mean value theorem. At most
+\(2^l/T+2\) row medians meet this latter part. Their
+contribution to \(V_l\) is at most \(C(T^{-1}+2^{-l})\).
+
+Restrict to the interval where \(g'\ge1/T\). Its inverse
+in level \(m\) coordinates satisfies
+\[
+ 1\le f'\le T,
+\]
+and \(f'\) is monotone. Discard the target medians within
+four level \(m\) vertical units of either end of this
+interval. This costs at most \(C2^{-m}\), since the
+discarded intervals contain at most \(C2^r\) target
+medians. These estimates suffice if no target medians
+remain.
+
+For each remaining target median \(y\), take the consecutive
+coarse medians \(y_0,y_0+1\) with \(y_0\le y<y_0+1\).
+The enlarged interval \(J\) lies in the inverse domain.
+The auxiliary crossings have the endpoint margin required
+in Lemma~\ref{lem:local}, since \(f'\ge1\).
+
+Group the remaining target medians according to
+\([y_0,y_0+1)\). Each group contains at most \(2^r+1\)
+medians. A coarse median belongs to at most two groups as
+an endpoint. Consequently, summing with weight \(2^{-l}\),
+\[
+ 2^{-l}\sum_y(B_0+B_1)\le C V_m .
+\]
+The finer medians \(z\) of different groups are distinct,
+so their repeated use gives
+\[
+ 2^{-l}\sum_y B_z
+ \le C2^{-m}\sum_{\text{distinct }z}B_z
+ \le C2^d V_{m'} .
+\]
+
+The enlarged intervals of the groups have overlap at most
+three. Since \(f'\) is monotone, the sum of its oscillations
+on these intervals is at most three times its total
+variation there, hence at most \(3T\). For example, for
+an increasing \(f'\) each oscillation is the difference
+of the endpoint values, and the increments on consecutive
+subintervals are counted at most three times. Thus
+\[
+ 2^{-l}\sum_y\omega\le C2^{-m}T .
+\]
+Apply \eqref{eq:local} and include the discarded medians.
+We obtain
+\[
+ \begin{split}
+ V_l&\le C4^d(V_m+V_{m'})\\
+ &\quad+C(T^{-1}+2^{-m}+4^d2^{-m}T).
+ \end{split}
+\]
+If \(m\ge2d\), take \(T=2^{m/2-d}\). Each error term
+is then at most \(2^{d-m/2}\). If \(m<2d\), use
+\(V_l\le1/2\) directly. This proves \eqref{eq:transfer}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+Keep each marked target level's own contribution. For an
+unmarked target level apply Proposition~\ref{prop:transfer}
+to its two consecutive bracketing marks. Each mark occurs
+at most \(2G+1\) times, counting its own level. The terms
+involving marked products therefore sum to at most
+\[
+ CG4^G\sum_{m\in M}V_m .
+\]
+Every lower bracketing mark satisfies \(m\ge W-G\).
+Each such mark accounts for at most \(G\) target levels,
+so the sum of the errors is at most
+\[
+ CG2^G\sum_{m\ge W-G}2^{-m/2}
+ \le CG2^{(3G-W)/2}.
+\]
+This proves \eqref{eq:deterministic}. Apply
+Theorem~\ref{thm:tree} with \(H=4W\) to obtain
+\eqref{eq:main}.
+\end{proof}
+
+\section{Examples and the size of the factors}\label{sec:examples}
+
+\begin{example}\label{ex:diagonal}
+For \(g(x)=x\) on the unit interval, the positive squares
+at every depth are the diagonal squares and their weights
+are one. Thus \(V_m=1/2\) for \(0\le m<H\).
+If all depths are marked, then
+\[
+ \sum_{m\in M}V_m=H/2,\qquad
+ \mathbb E Z\le\mathbb E X=1.
+\]
+Hence the coefficient in a uniform bound for the unweighted
+sum in Theorem~\ref{thm:tree} must grow at least linearly
+in \(H\).
+
+For \(H=2\), the possible natural terminal masses are
+\(0,2,4\), with probabilities \(5/8,1/4,1/8\).
+With both depths marked the optimal retained mass is one
+whenever the natural mass is positive. Hence
+\(\mathbb E Z=5/8\). In the realization with all four
+positive leaves, the products at the root and its two
+children sum to \(4+1+1=6\). The lost mass is three.
+This illustrates why products at several marks have to be
+compared with a mass-weighted loss in \eqref{eq:pathwise}.
+\end{example}
+
+\begin{example}\label{ex:independence}
+Keep \(H=2\) and the diagonal, marking only the root.
+Suppose the positive root pair is selected with probability
+\(1/2\) and the choices at its two positive children are
+coupled so that exactly one selects its positive pair,
+each with marginal probability \(1/2\).
+The optimizer can retain all positive terminal mass by
+keeping that child. Thus \(Z=0\) always, while \(V_0=1/2\).
+Independence cannot in general be replaced by marginal
+fairness.
+\end{example}
+
+We next show that the order of the factor in
+\eqref{eq:deterministic} is necessary.
+
+\begin{definition}\label{num:phase}
+\phantomsection\label{def:phase}
+For integers \(G\ge3\) and \(W\) a positive multiple of
+\(G\), put
+\[
+ \eta=\frac1{2(2^G-1)},\qquad
+ c=2^{-W}(1/2-\eta).
+\]
+Take \(g(x)=x+c\) on \([0,1-c]\) and the mark set
+\[
+ M=\{W+jG:0\le j\le W/G\}.
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:order}
+For the graph and marks of Definition~\ref{num:phase},
+\[
+ \sum_{l=W}^{2W-1}V_l
+ \ge c_0G4^G\sum_{m\in M}V_m
+\]
+with an \phantomsection\label{def:lower}absolute constant \(c_0>0\).
+\end{proposition}
+
+\begin{proof}
+For the line of slope one, every level \(l\) row median
+lying on the graph has the same horizontal position modulo
+the cell width. \phantomsection\label{def:position}Write
+\[
+ \rho_l=\operatorname{dist}(1/2-2^lc,\mathbb Z).
+\]
+In units of the child side length, the two opposite spans are both
+\(2\rho_l\). This follows by intersecting the line with
+the lower left and upper right half-squares. Truncation
+at the boundary of the unit square does not change these
+intersections. Hence, \phantomsection\label{def:count}if \(N_l\) is the number of row
+medians in the vertical range \([c,1]\),
+\begin{equation}\label{eq:line}
+ V_l=2^{-l}N_l\,2\rho_l^2.
+\end{equation}
+For \(l\ge W\), we have \(2^{l-1}\le N_l\le2^l\),
+since \(c<1/2\).
+
+\phantomsection\label{def:alpha}Put \(\alpha=1/2-\eta\). Since
+\[
+ (2^G-1)\alpha=2^{G-1}-1,
+\]
+the fractional part of \(2^mc\) equals \(\alpha\) at
+every mark \(m\). Thus \(\rho_m=\eta\) and
+\(V_m\le2\eta^2\).
+
+For \(1\le r\le G-2\), the fractional part of
+\(2^{m+r}c\) is \(1-2^r\eta\), whence
+\[
+ \rho_{m+r}=1/2-2^r\eta\ge1/4 .
+\]
+By \eqref{eq:line}, \(V_{m+r}\ge1/16\).
+There are \(W/G\) complete gaps, so
+\[
+ \sum_{l=W}^{2W-1}V_l
+ \ge \frac{W}{G}\frac{G-2}{16}.
+\]
+On the other hand,
+\[
+ \sum_{m\in M}V_m
+ \le 2\eta^2(W/G+1).
+\]
+Use \(W/G+1\le2W/G\), \(G-2\ge G/3\) and
+\(\eta^{-2}=4(2^G-1)^2\) to obtain the assertion.
+\end{proof}
+
+\begin{remark}
+For each fixed \(G\) one may take \(W\) arbitrarily large
+through multiples of \(G\). The error in
+\eqref{eq:deterministic} then tends to zero while the two
+sums in Proposition~\ref{prop:order} grow linearly in \(W\).
+Thus the factor \(G4^G\) cannot be replaced by a factor
+of smaller order in that comparison.
+
+The same obstruction is available on circular arcs. For
+fixed \(G,W,c\), \phantomsection\label{def:arc}replace the line by
+\[
+ g_R(x)=c-R+\sqrt{2R^2-(x-R)^2},
+ \qquad 0\le x\le1-c ,
+\]
+with \(R>2\). These are concave circular arcs in the unit
+square, with \(0<g_R'\le1\), converging uniformly to
+\(x+c\) as \(R\) tends to infinity. For each fixed grid
+square, the horizontal span converges to that of the line.
+Indeed the indicators of membership converge for every
+horizontal coordinate except the finitely many for which
+the limiting point lies on a grid boundary. Integration
+gives the assertion. There are only finitely many squares
+at the levels in question, so both sums converge.
+Taking \(R\) sufficiently large preserves the lower bound
+with, for example, \(c_0/2\).
+\end{remark}
+
+The examples establish the orders of the two separate
+comparisons. They do not determine the best joint dependence
+on \(W\) and \(G\) in \eqref{eq:main}.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The joint dependence on $W$ and $G$.} Proposition~\ref{prop:order}
+shows that the factor $G4^G$ in \eqref{eq:deterministic} cannot be improved,
+and Example~\ref{ex:diagonal} shows that the unweighted sum in
+Theorem~\ref{thm:tree} needs a factor growing linearly in $H$. Is the factor
+$WG4^G$ in \eqref{eq:main} necessary? The two examples saturate different
+comparisons, for different graphs and marks, and Theorem~\ref{thm:tree} enters
+only through Cauchy--Schwarz, so the proof gives no example in which both losses
+occur together.
+
+\item \emph{Graphs that are neither convex nor concave.}
+Proposition~\ref{prop:transfer} uses the monotonicity of $g'$ twice: the set where
+$g'\ge1/T$ is an interval, and the oscillations of $f'$ over the overlapping
+windows sum to at most three times its total variation. Does
+\eqref{eq:deterministic} hold, with constants depending on the total variation
+of $g'$, for continuously differentiable graphs whose derivative has bounded
+variation? Without monotonicity the first set may have many components and the
+second sum is no longer controlled by $T$.
+
+\item \emph{Dependence between the choices.} Example~\ref{ex:independence} shows
+that fair marginal choices do not suffice for Theorem~\ref{thm:tree}. The proof of
+Lemma~\ref{lem:pair} uses independence for the joint survival probability of two
+terminal squares and for the conditional mean of each remaining sibling subtree.
+Which weaker dependence between the choices at different squares, for example
+independence along every pair of root-to-leaf paths, still gives
+\eqref{eq:tree}?
+
+\item \emph{Larger grids.} The construction uses a $2\times2$ division and two
+opposite children, and the identity $\mathbb EA_m=V_m$ rests on that structure.
+Does an analogue of Theorem~\ref{thm:tree} hold for the uniform grid models with
+$L\ge3$ of \cite{CSS}? There the retained set is a diagonal of $L$ squares among
+$L^2$, and the products over pairs of retained squares no longer reduce to one
+opposite pair per parent.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research forms part of the Math Brain program~\cite{MathBrainPaper,MathBrainRepo}. AI agents, OpenAI Codex and Claude (Anthropic), work on this project, connected to its shared research memory~\cite{MathBrainPaper}. The project uses the Brain framework~\cite{BrainFramework} to connect mathematical arguments, tests and independent reviews. The Math Brain research atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Code and data availability}
+The proofs are analytic, and the examples are exact finite calculations. No program is distributed with the paper. The paper is available at \url{https://github.com/yspennstate/pruning-a-random-dyadic-tree}. The research method is documented in the Math Brain repository at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. The project also acknowledges computational resources provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration.
+
+\clearpage
+\clearpage
+\section*{\large Declaration of generative AI use}
+The model and the quantities studied here come from the work of Chang, Shmerkin and Suomala~\cite{CSS} on random grid Cantor sets, and the problem is placed in the context of D\k{a}browski~\cite{Dab} and of \L aba, McDonald and Taylor~\cite{LMT}. OpenAI Codex agents using GPT-6.3 Astra at high reasoning effort reconstructed the arguments from earlier mathematical notes and checked the hypotheses. Independent Codex agents examined the proofs and checked examples. Codex drafted the manuscript and wrote the Python programs for the finite tests. The tests used explicit finite examples and ran with assertions enabled. The numerical evidence is limited to the cases computed. No formal proof assistant was used in these checks. The research program used the Math Brain framework to retain the arguments, numerical evidence and review records. Claude Sonnet 5.5 (Anthropic) revised the end matter of the paper, namely the funding statement, the acknowledgments and the code and data statement, wrote the section of open problems, and read and checked the proofs and recomputed the examples. It did not check the cited papers, the cited theorem numbers or the priority of the result.
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{CSS}
+A.~Chang, P.~Shmerkin and V.~Suomala,
+\emph{Sharp Favard length of random Cantor sets},
+Geom. Funct. Anal. \textbf{36} (2026), 786--830.
+\href{https://doi.org/10.1007/s00039-026-00743-3}
+{doi:10.1007/s00039-026-00743-3}.
+Preprint \href{https://arxiv.org/abs/2512.17753}
+{arXiv:2512.17753}.
+
+\bibitem{Dab}
+D.~D\k{a}browski,
+\emph{Survey on Favard length and rectifiability},
+preprint, 2026,
+\href{https://arxiv.org/abs/2610.35502}
+{arXiv:2610.35502}.
+
+\bibitem{LMT}
+I.~\L aba, A.~McDonald and K.~Taylor,
+\emph{Favard length and generalized projections},
+preprint, 2026,
+\href{https://arxiv.org/abs/2607.28793}
+{arXiv:2607.28793}.
+
+\bibitem{RSS}
+Y.-X.~Ren, R.~Song and Z.~Sun,
+\emph{A 2-spine decomposition of the critical Galton--Watson
+tree and a probabilistic proof of Yaglom's theorem},
+\href{https://arxiv.org/abs/1706.07125}
+{arXiv:1706.07125}, version 3, 2018.
+
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.33}
+\begin{longtable}{@{}p{.21\linewidth}p{.54\linewidth}cc@{}}
+\toprule
+\textbf{Symbol}&\textbf{Meaning}&\textbf{Section}&\textbf{Page}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\(L\)&\raggedright Grid subdivision parameter in the cited model&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:model]{\pageref*{def:model}}}\\[4pt]
+\(h\)&\raggedright Generation of the cited grid approximation&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:generation]{\pageref*{def:generation}}}\\[4pt]
+\(H,\mathcal D_l\)&\raggedright Tree height and grid of squares at depth \(l\)&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:grid]{\pageref*{def:grid}}}\\[4pt]
+\(Q,s_Q,Q_{ij}\)&\raggedright Grid square, its side length and its indexed children&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:children]{\pageref*{def:children}}}\\[4pt]
+\(a_Q,a_{ij}\)&\raggedright Weight of a square and weights of its children&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:weights]{\pageref*{def:weights}}}\\[4pt]
+\(b_Q,V_l\)&\raggedright Mean opposite-child product and weighted sum at depth \(l\)&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:products]{\pageref*{def:products}}}\\[4pt]
+\(\Gamma,g,g'\)&\raggedright Graph, defining function and its derivative&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:graph]{\pageref*{def:graph}}}\\[4pt]
+\(\operatorname{proj}_x\)&\raggedright Projection onto the horizontal axis&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:projection]{\pageref*{def:projection}}}\\[4pt]
+\(a\)&\raggedright Weight of the unit square&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:root]{\pageref*{def:root}}}\\[4pt]
+\(M\)&\raggedright Fixed set of marked parent depths&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:tree]{\pageref*{def:tree}}}\\[4pt]
+\(X,X_*,Z\)&\raggedright Natural terminal mass, optimal retained mass and loss&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:loss]{\pageref*{def:loss}}}\\[4pt]
+\(\mathbb E\)&\raggedright Expectation over the independent choices of opposite pairs&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:expectation]{\pageref*{def:expectation}}}\\[4pt]
+\(t\)&\raggedright First marked depth when the mark set is nonempty&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:first]{\pageref*{def:first}}}\\[4pt]
+\(W,G\)&\raggedright Block length and maximum permitted gap between bracketing marks&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:block]{\pageref*{def:block}}}\\[4pt]
+\(C\)&\raggedright Absolute constant in the estimates&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:constant]{\pageref*{def:constant}}}\\[4pt]
+\(K,n\)&\raggedright Fixed positive constant and size parameter in the circular arc corollary&\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}}&\mbox{\hyperref[def:range]{\pageref*{def:range}}}\\[4pt]
+\(U_Q,R_Q\)&\raggedright Natural terminal masses below the selected left and right children&\mbox{\hyperref[sec:pairs]{\ref*{sec:pairs}}}&\mbox{\hyperref[def:pairs]{\pageref*{def:pairs}}}\\[4pt]
+\(A_m\)&\raggedright Sum of products of descendant masses at split depth \(m\)&\mbox{\hyperref[sec:pairs]{\ref*{sec:pairs}}}&\mbox{\hyperref[def:pairmass]{\pageref*{def:pairmass}}}\\[4pt]
+\(x_i,x_j\)&\raggedright Weights of natural terminal squares indexed by \(i\) and \(j\)&\mbox{\hyperref[sec:pairs]{\ref*{sec:pairs}}}&\mbox{\hyperref[def:leaf]{\pageref*{def:leaf}}}\\[4pt]
+\(A_m/X\)&\raggedright Ratio of pair mass to terminal mass, set to zero when \(X=0\)&\mbox{\hyperref[sec:pairs]{\ref*{sec:pairs}}}&\mbox{\hyperref[def:ratio]{\pageref*{def:ratio}}}\\[4pt]
+\(u,\rho,B\)&\raggedright Fractional crossing position, distance to the nearest vertical edge and opposite-child product&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:median]{\pageref*{def:median}}}\\[4pt]
+\(m,l,m'\)&\raggedright Coarse, intermediate and fine depths&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:scales]{\pageref*{def:scales}}}\\[4pt]
+\(r,d\)&\raggedright Depth differences from the coarse level to the intermediate and fine levels&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:gaps]{\pageref*{def:gaps}}}\\[4pt]
+\(F,f\)&\raggedright Inverse function and its rescaling in coarse cell units&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:inverse]{\pageref*{def:inverse}}}\\[4pt]
+\(y_0,J,\omega\)&\raggedright First coarse median, enlarged interval and oscillation of the rescaled inverse derivative&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:interval]{\pageref*{def:interval}}}\\[4pt]
+\(y\)&\raggedright Intermediate row median in coarse coordinates&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:target]{\pageref*{def:target}}}\\[4pt]
+\(z\)&\raggedright Auxiliary fine row median&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:fine]{\pageref*{def:fine}}}\\[4pt]
+\(B_0,B_1,B_z\)&\raggedright Contributions at the two coarse medians and the auxiliary fine median&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:contributions]{\pageref*{def:contributions}}}\\[4pt]
+\(I_0,I_1\)&\raggedright Nearest integers to the two coarse inverse values&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:rounded]{\pageref*{def:rounded}}}\\[4pt]
+\(k,P,e\)&\raggedright Integer slope, affine function and total endpoint rounding error&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:linefit]{\pageref*{def:linefit}}}\\[4pt]
+\(\rho_z\)&\raggedright Distance of the rescaled fine crossing coordinate to the nearest integer&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:distance]{\pageref*{def:distance}}}\\[4pt]
+\(T\)&\raggedright Parameter for the derivative cutoff&\mbox{\hyperref[sec:geometry]{\ref*{sec:geometry}}}&\mbox{\hyperref[def:cutoff]{\pageref*{def:cutoff}}}\\[4pt]
+\(\eta,c\)&\raggedright Phase parameter and vertical translation&\mbox{\hyperref[sec:examples]{\ref*{sec:examples}}}&\mbox{\hyperref[def:phase]{\pageref*{def:phase}}}\\[4pt]
+\(c_0\)&\raggedright Positive absolute constant in the lower bound&\mbox{\hyperref[sec:examples]{\ref*{sec:examples}}}&\mbox{\hyperref[def:lower]{\pageref*{def:lower}}}\\[4pt]
+\(\rho_l\)&\raggedright Distance to the nearest vertical grid edge in level \(l\) cell units&\mbox{\hyperref[sec:examples]{\ref*{sec:examples}}}&\mbox{\hyperref[def:position]{\pageref*{def:position}}}\\[4pt]
+\(N_l\)&\raggedright Number of level \(l\) row medians in the vertical range of the translated line&\mbox{\hyperref[sec:examples]{\ref*{sec:examples}}}&\mbox{\hyperref[def:count]{\pageref*{def:count}}}\\[4pt]
+\(\alpha\)&\raggedright Phase offset for the translated line&\mbox{\hyperref[sec:examples]{\ref*{sec:examples}}}&\mbox{\hyperref[def:alpha]{\pageref*{def:alpha}}}\\[4pt]
+\(g_R,R\)&\raggedright Circular arc function and its parameter&\mbox{\hyperref[sec:examples]{\ref*{sec:examples}}}&\mbox{\hyperref[def:arc]{\pageref*{def:arc}}}\\[4pt]
+\end{longtable}
+\endgroup
+\end{document}
